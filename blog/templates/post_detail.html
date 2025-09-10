@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>{{ object.title }}</h1>
+<p class="text-muted">
+    Yaratilgan: {{ object.created_at }} | Yangilangan: {{ object.updated_at }}
+</p>
+
+<div>
+    {{ object.content|safe }}
+</div>
+
+<hr>
+<a class="btn btn-secondary" href="{% url 'blog:post_update' object.id %}">Tahrirlash</a>
+<a class="btn btn-danger" href="{% url 'blog:post_delete' object.id %}">O'chirish</a>
+{% endblock %}

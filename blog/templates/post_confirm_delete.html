@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Postni o'chirish</h1>
+<p>Siz quyidagi postni o'chirmoqchimisiz?</p>
+<h3>{{ object.title }}</h3>
+<form method="post">{% csrf_token %}
+<button class="btn btn-danger">Ha, o'chirilsin</button>
+<a class="btn btn-secondary" href="{{ object.get_absolute_url }}">Yo'q, qaytish</a>
+</form>
+{% endblock %}
